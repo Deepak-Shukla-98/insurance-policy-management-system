@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const accountSchema = new mongoose.Schema(
@@ -34,13 +33,10 @@ const accountSchema = new mongoose.Schema(
   {
     timestamps: true,
     collection: "accounts",
-  }
+  },
 );
 
-accountSchema.index(
-  { identityKey: 1 },
-  { unique: true }
-);
+accountSchema.index({ identityKey: 1 }, { unique: true });
 
 const Account = mongoose.model("Account", accountSchema);
 

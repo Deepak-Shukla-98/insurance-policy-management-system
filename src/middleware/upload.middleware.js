@@ -1,8 +1,6 @@
 import multer from "multer";
 import path from "node:path";
 
-const allowedExtensions = [".csv", ".xlsx"];
-
 const upload = multer({
   storage: multer.memoryStorage(),
 
@@ -14,8 +12,20 @@ const upload = multer({
   fileFilter: (req, file, callback) => {
     const extension = path.extname(file.originalname).toLowerCase();
 
-    if (!allowedExtensions.includes(extension)) {
-      return callback(new Error("Only CSV and XLSX files are allowed"));
+    const allowedMimeTypes = {
+      ".csv": ["text/csv", "application/vnd.ms-excel"],
+      ".xlsx": [
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      ],
+    };
+
+    const isValidExtension = Object.hasOwn(allowedMimeTypes, extension);
+
+    const isValidMimeType =
+      isValidExtension && allowedMimeTypes[extension].includes(file.mimetype);
+
+    if (!isValidMimeType) {
+      return callback(new Error("Only CSV and XLSX files are supported"));
     }
 
     callback(null, true);

@@ -1,4 +1,3 @@
-
 import Policy from "../../models/Policy.js";
 
 const upsertPolicy = async (policyData) => {
@@ -20,7 +19,7 @@ const upsertPolicy = async (policyData) => {
       upsert: true,
       returnDocument: "after",
       runValidators: true,
-    }
+    },
   );
 };
 

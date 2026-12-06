@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const lobSchema = new mongoose.Schema(
@@ -18,15 +17,11 @@ const lobSchema = new mongoose.Schema(
   {
     timestamps: true,
     collection: "lines_of_business",
-  }
+  },
 );
 
-lobSchema.index(
-  { categoryNameNormalized: 1 },
-  { unique: true }
-);
+lobSchema.index({ categoryNameNormalized: 1 }, { unique: true });
 
 const LOB = mongoose.model("LOB", lobSchema);
 
 export default LOB;
-    

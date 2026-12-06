@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const carrierSchema = new mongoose.Schema(
@@ -18,13 +17,10 @@ const carrierSchema = new mongoose.Schema(
   {
     timestamps: true,
     collection: "carriers",
-  }
+  },
 );
 
-carrierSchema.index(
-  { companyNameNormalized: 1 },
-  { unique: true }
-);
+carrierSchema.index({ companyNameNormalized: 1 }, { unique: true });
 
 const Carrier = mongoose.model("Carrier", carrierSchema);
 

@@ -1,3 +1,4 @@
+// node src/test-import.js
 import "dotenv/config";
 
 import connectDatabase from "./config/database.js";

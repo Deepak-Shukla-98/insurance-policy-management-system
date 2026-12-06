@@ -6,7 +6,27 @@ import {
 
 const router = Router();
 
-// GET /api/imports/:jobId
+/**
+ * @swagger
+ * /api/imports/{jobId}:
+ *   get:
+ *     summary: Get import job details and processing status
+ *     tags: [Imports]
+ *     parameters:
+ *       - in: path
+ *         name: jobId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB import job ID
+ *     responses:
+ *       200:
+ *         description: Import job details retrieved successfully
+ *       404:
+ *         description: Import job not found
+ *       400:
+ *         description: Invalid request
+ */
 router.get("/:jobId", async (req, res) => {
   try {
     const job = await getImportJobById(req.params.jobId);
@@ -25,7 +45,39 @@ router.get("/:jobId", async (req, res) => {
   }
 });
 
-// GET /api/imports/:jobId/errors?page=1&limit=50
+/**
+ * @swagger
+ * /api/imports/{jobId}/errors:
+ *   get:
+ *     summary: Get paginated errors for an import job
+ *     tags: [Imports]
+ *     parameters:
+ *       - in: path
+ *         name: jobId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB import job ID
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           default: 1
+ *         description: Page number
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           default: 50
+ *         description: Number of errors per page
+ *     responses:
+ *       200:
+ *         description: Import errors retrieved successfully
+ *       404:
+ *         description: Import job not found
+ *       400:
+ *         description: Invalid request or pagination parameters
+ */
 router.get("/:jobId/errors", async (req, res) => {
   try {
     const page = Number(req.query.page ?? 1);

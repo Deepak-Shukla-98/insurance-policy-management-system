@@ -3,6 +3,28 @@ import getUserPolicyAggregation from "../services/user-policy-aggregation.servic
 
 const router = express.Router();
 
+/**
+ * @swagger
+ * /api/users/policies:
+ *   get:
+ *     summary: Get users with their aggregated policy information
+ *     tags: [Users]
+ *     parameters:
+ *       - in: query
+ *         name: email
+ *         required: false
+ *         schema:
+ *           type: string
+ *           format: email
+ *         description: Optional email to filter a specific user
+ *     responses:
+ *       200:
+ *         description: User policy aggregation retrieved successfully
+ *       400:
+ *         description: Email must be a non-empty string
+ *       500:
+ *         description: Failed to retrieve user policy aggregation
+ */
 router.get("/policies", async (req, res) => {
   try {
     const { email } = req.query;

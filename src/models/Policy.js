@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const policySchema = new mongoose.Schema(
@@ -76,13 +75,10 @@ const policySchema = new mongoose.Schema(
   {
     timestamps: true,
     collection: "policies",
-  }
+  },
 );
 
-policySchema.index(
-  { policyNumber: 1 },
-  { unique: true }
-);
+policySchema.index({ policyNumber: 1 }, { unique: true });
 
 policySchema.index({ userId: 1 });
 policySchema.index({ lobId: 1 });

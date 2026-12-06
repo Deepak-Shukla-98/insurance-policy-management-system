@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const agentSchema = new mongoose.Schema(
@@ -18,13 +17,10 @@ const agentSchema = new mongoose.Schema(
   {
     timestamps: true,
     collection: "agents",
-  }
+  },
 );
 
-agentSchema.index(
-  { agentNameNormalized: 1 },
-  { unique: true }
-);
+agentSchema.index({ agentNameNormalized: 1 }, { unique: true });
 
 const Agent = mongoose.model("Agent", agentSchema);
 

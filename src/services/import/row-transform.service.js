@@ -1,87 +1,71 @@
-
 import { z } from "zod";
 import { parse, isValid, format } from "date-fns";
 
 // Converts empty CSV values into undefined.
-const optionalString = z.preprocess(
-  (value) => {
-    if (value === undefined || value === null) {
-      return undefined;
-    }
+const optionalString = z.preprocess((value) => {
+  if (value === undefined || value === null) {
+    return undefined;
+  }
 
-    const result = String(value).trim();
-    return result || undefined;
-  },
-  z.string().optional()
-);
+  const result = String(value).trim();
+  return result || undefined;
+}, z.string().optional());
 
 // Converts CSV numeric strings into numbers.
-const optionalNumber = z.preprocess(
-  (value) => {
-    if (value === undefined || value === null || String(value).trim() === "") {
-      return undefined;
-    }
+const optionalNumber = z.preprocess((value) => {
+  if (value === undefined || value === null || String(value).trim() === "") {
+    return undefined;
+  }
 
-    return Number(value);
-  },
-  z.number().finite().optional()
-);
+  return Number(value);
+}, z.number().finite().optional());
 
 // Parses supported date formats and returns a Date object.
-const optionalDate = z.preprocess(
-  (value) => {
-    if (value === undefined || value === null || String(value).trim() === "") {
-      return undefined;
+const optionalDate = z.preprocess((value) => {
+  if (value === undefined || value === null || String(value).trim() === "") {
+    return undefined;
+  }
+
+  const input = String(value).trim();
+
+  const formats = [
+    { pattern: /^\d{4}-\d{1,2}-\d{1,2}$/, format: "yyyy-M-d" },
+    { pattern: /^\d{1,2}\/\d{1,2}\/\d{4}$/, format: "M/d/yyyy" },
+    { pattern: /^\d{1,2}\/\d{1,2}\/\d{2}$/, format: "M/d/yy" },
+  ];
+
+  for (const dateFormat of formats) {
+    if (!dateFormat.pattern.test(input)) {
+      continue;
     }
 
-    const input = String(value).trim();
+    const parsedDate = parse(input, dateFormat.format, new Date(2000, 0, 1));
 
-    const formats = [
-      { pattern: /^\d{4}-\d{1,2}-\d{1,2}$/, format: "yyyy-M-d" },
-      { pattern: /^\d{1,2}\/\d{1,2}\/\d{4}$/, format: "M/d/yyyy" },
-    ];
-
-    for (const dateFormat of formats) {
-      if (!dateFormat.pattern.test(input)) {
-        continue;
-      }
-
-      const parsedDate = parse(
-        input,
-        dateFormat.format,
-        new Date(2000, 0, 1)
-      );
-
-      if (isValid(parsedDate)) {
-        return parsedDate;
-      }
+    if (isValid(parsedDate)) {
+      return parsedDate;
     }
+  }
 
-    return input;
-  },
-  z.date().optional()
-);
+  return input;
+}, z.date().optional());
 
 // Normalizes DOB into YYYY-MM-DD.
-const dobSchema = z.string()
+const dobSchema = z
+  .string()
   .trim()
   .min(1, "dob is required")
   .transform((value, context) => {
     const formats = [
       { pattern: /^\d{4}-\d{1,2}-\d{1,2}$/, format: "yyyy-M-d" },
       { pattern: /^\d{1,2}\/\d{1,2}\/\d{4}$/, format: "M/d/yyyy" },
+      { pattern: /^\d{1,2}\/\d{1,2}\/\d{2}$/, format: "M/d/yy" },
     ];
-
     for (const dateFormat of formats) {
       if (!dateFormat.pattern.test(value)) {
         continue;
       }
 
-      const parsedDate = parse(
-        value,
-        dateFormat.format,
-        new Date(2000, 0, 1)
-      );
+      const parsedDate = parse(value, dateFormat.format, new Date(2000, 0, 1));
 
       if (isValid(parsedDate)) {
         return format(parsedDate, "yyyy-MM-dd");

@@ -3,6 +3,28 @@ import searchPoliciesByEmail from "../services/policy-query.service.js";
 
 const router = express.Router();
 
+/**
+ * @swagger
+ * /api/policies/search:
+ *   get:
+ *     summary: Search policies using a user's email
+ *     tags: [Policies]
+ *     parameters:
+ *       - in: query
+ *         name: username
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: email
+ *         description: User's email address
+ *     responses:
+ *       200:
+ *         description: Policies retrieved successfully
+ *       400:
+ *         description: Username (email) is missing or invalid
+ *       500:
+ *         description: Failed to search policies
+ */
 router.get("/search", async (req, res) => {
   try {
     const { username } = req.query;

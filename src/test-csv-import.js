@@ -1,3 +1,4 @@
+// node src/test-csv-import.js "./data-sheet.csv"
 import "dotenv/config";
 import mongoose from "mongoose";
 import path from "node:path";
