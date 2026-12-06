@@ -158,8 +158,6 @@ PORT=3000
 NODE_ENV=development
 ```
 
-For MongoDB Atlas, replace the local URI with the connection string supplied by Atlas.
-
 ### 4. Start the application
 
 Development mode:
