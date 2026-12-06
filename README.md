@@ -160,8 +160,6 @@ NODE_ENV=development
 
 For MongoDB Atlas, replace the local URI with the connection string supplied by Atlas.
 
-Do not commit `.env` or credentials to source control.
-
 ### 4. Start the application
 
 Development mode:
